@@ -1,6 +1,6 @@
 # EdgeTS-C2F
 
-Code for the paper *When Does Coarse-to-Fine Inference Pay Off? An End-to-End Cost Analysis of High-Resolution Traffic Sign Detection on the Jetson Xavier NX* (submitted to *Electronics*).
+Code for the paper *When Does Coarse-to-Fine Inference Pay Off? An End-to-End Cost Analysis of High-Resolution Traffic Sign Detection on the Jetson Xavier NX* (submitted to the *Journal of Electronic Imaging*).
 
 It compares full-frame inference (640–1280 px), SAHI slicing and a scale-matched coarse-to-fine (c2f) scheme for YOLO11 on TT100K (the refinement stage reuses an existing full-frame model and needs no additional training), measures their end-to-end latency and energy on an NVIDIA Jetson Xavier NX, and fits the stage-level cost model of the paper.
 
@@ -26,6 +26,8 @@ It compares full-frame inference (640–1280 px), SAHI slicing and a scale-match
 | `analysis/posthoc/refiner_scale_scan.py` | Refiner input scan with fixed 1280-trained weights (validation) | Figure 5, Table S12 |
 | `analysis/posthoc/neardup_hash.py`, `neardup.py` | Near-duplicate test scenes (pHash/dHash) and the test results without them | Section 4.8, Tables S13, S21 |
 | `data/neardup_test_vs_trainval.csv` | Output of `neardup_hash.py` for TT100K45 (nearest train/val image and Hamming distances) | Section 4.8 |
+| `supplementary/Supplementary_Tables.xlsx` | Supplementary data Tables S1–S22 (per-seed results, per-session timing, configuration grids, energy audit, cost-model components, bootstrap); sheet README describes every table | Appendix A, Tables S1–S22 |
+| `supplementary/Document_S1_protocol.docx` | English translation of the experimental protocol fixed before the test evaluation, with addenda and timeline | Section 3.9, Appendix B |
 
 ## Data
 
