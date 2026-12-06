@@ -8,26 +8,26 @@ It compares full-frame inference (640–1280 px), SAHI slicing and a scale-match
 
 | Path | Purpose | Paper |
 |---|---|---|
-| `evaluation/protolib.py` | Inference and evaluation helpers (deployment protocol: exact S×S input, multi-label NMS, conf 0.001, IoU 0.7, 300 boxes), greedy window selection, replacement fusion, SAHI merge, COCO AP, recall by size | Sections 3.2–3.4, 3.7 |
-| `evaluation/evaluate.py` | Accuracy of full-frame, c2f and SAHI on a split, per seed; `--cache` stores the detections for the post-hoc scripts | Table 2, Figure 4a |
-| `deployment/gpu_pipe.py` | Standard GPU-resident TensorRT pipeline: timing (`valtime`, with `--nosync` and `--events`), predictions (`valacc`, with `--deploy`), decode-only energy baseline (`decodeonly`) | Tables 1, 4, 5 |
-| `deployment/gpu_pipe_fused.py` | Fused pipeline with pre-processing and EfficientNMS inside the engines | Tables 6–7, Figure 3b |
-| `deployment/fuse_onnx.py` | Adds the input stage and EfficientNMS to an exported ONNX model | Section 3.5 |
-| `deployment/build_engines.sh` | Exports ONNX models and builds all FP16 engines (standard and fused) | Section 3.5, Table S20 |
-| `deployment/measure.sh` | One gated timing session with energy logging (`sync` or `events` mode) | Section 3.8 |
-| `deployment/deploy_accuracy.sh` | Test predictions of the standard pipeline with the post-processing of the timing runs | Section 4.6, Table S18 |
-| `analysis/cost_model.py` | T = U + E + O with CUDA-event engine times, ρ(k), break-even and 15 % factors, back-solved k, out-of-sample predictions | Section 3.6, Table 7, Figures 3 and 6, Tables S16–S17 |
-| `analysis/energy.py` | Run energy per image, decode-only baseline and decoding-corrected energy | Tables 4, 6, 8, S4, S11 |
-| `analysis/deploy_metrics.py` | Precision, recall and F1 at the deployment threshold (class-aware, IoU ≥ 0.5) | Section 4.6, Tables S14, S18 |
-| `analysis/paired_stats.py` | Paired comparison of c2f with the other methods over seeds (Welch as sensitivity analysis) | Table 3 |
-| `analysis/bootstrap.py` | Latency or energy at matched accuracy (linear and PCHIP) with a seed-level bootstrap | Sections 4.2, 4.6, Table S22 |
-| `analysis/posthoc/coverage.py` | P/R/F1 at 0.25 (five seeds), two-stage coverage, signs outside the refined windows | Figure 4, Tables S14, S15, S19 |
-| `analysis/posthoc/ablation.py` | Refiner-scale and window-selection ablations (validation, five seeds) | Figure 5, Table S6 |
-| `analysis/posthoc/refiner_scale_scan.py` | Refiner input scan with fixed 1280-trained weights (validation) | Figure 5, Table S12 |
-| `analysis/posthoc/neardup_hash.py`, `neardup.py` | Near-duplicate test scenes (pHash/dHash) and the test results without them | Section 4.8, Tables S13, S21 |
-| `data/neardup_test_vs_trainval.csv` | Output of `neardup_hash.py` for TT100K45 (nearest train/val image and Hamming distances) | Section 4.8 |
-| `supplementary/Supplementary_Tables.xlsx` | Supplementary data Tables S1–S22 (per-seed results, per-session timing, configuration grids, energy audit, cost-model components, bootstrap); sheet README describes every table | Appendix A, Tables S1–S22 |
-| `supplementary/Document_S1_protocol.docx` | English translation of the experimental protocol fixed before the test evaluation, with addenda and timeline | Section 3.9, Appendix B |
+| `evaluation/protolib.py` | Inference and evaluation helpers (deployment protocol: exact S×S input, multi-label NMS, conf 0.001, IoU 0.7, 300 boxes), greedy window selection, replacement fusion, SAHI merge, COCO AP, recall by size | Sections 3.1–3.3 and 3.6 |
+| `evaluation/evaluate.py` | Accuracy of full-frame, c2f and SAHI on a split, per seed; `--cache` stores the detections for the post-hoc scripts | Table 2 (PyTorch FP32), Figure 5a, Table S2 |
+| `deployment/gpu_pipe.py` | Standard GPU-resident TensorRT pipeline: timing (`valtime`, with `--nosync` and `--events`), predictions (`valacc`, with `--deploy`), decode-only energy baseline (`decodeonly`) | Section 3.4, Tables 1, 4 and A.1 |
+| `deployment/gpu_pipe_fused.py` | Fused pipeline with pre-processing and EfficientNMS inside the engines | Section 3.4, Tables 5 and 6, Figure 4b |
+| `deployment/fuse_onnx.py` | Adds the input stage and EfficientNMS to an exported ONNX model | Section 3.4 |
+| `deployment/build_engines.sh` | Exports ONNX models and builds all FP16 engines (standard and fused) | Section 3.4, Table S20 |
+| `deployment/measure.sh` | One gated timing session with energy logging (`sync` or `events` mode) | Section 3.6, Table B.2, Tables S4, S4b and S10 |
+| `deployment/deploy_accuracy.sh` | Test predictions of the standard pipeline with the post-processing of the timing runs | Section 4.1, Table 2 (standard TensorRT FP16), Tables A.2 and S18 |
+| `analysis/cost_model.py` | T = U + E + O with CUDA-event engine times, ρ(k), break-even and 15 % factors, back-solved k, out-of-sample predictions | Section 3.5, Table 6, Figures 4 and 8, Tables A.1 and S16–S17 |
+| `analysis/energy.py` | Run energy per image, decode-only baseline and decoding-corrected energy | Sections 3.6 and 4.3, Tables 4, 5 and 8, Tables S4, S4b, S8b and S11 |
+| `analysis/deploy_metrics.py` | Precision, recall and F1 at the deployment threshold (class-aware, IoU ≥ 0.5) | Table A.2, Tables S14 and S18 |
+| `analysis/paired_stats.py` | Paired comparison of c2f with the other methods over seeds (Welch as sensitivity analysis) | Table B.1, Figure 2 |
+| `analysis/bootstrap.py` | Latency or energy at matched accuracy (linear and PCHIP) with a seed-level bootstrap | Supplementary Table S22 |
+| `analysis/posthoc/coverage.py` | P/R/F1 at 0.25 (five seeds), two-stage coverage, signs outside the refined windows | Supplementary Tables S14, S15 and S19 |
+| `analysis/posthoc/ablation.py` | Refiner-scale and window-selection ablations (validation, five seeds) | Figure 7, Table S6 |
+| `analysis/posthoc/refiner_scale_scan.py` | Refiner input scan with fixed 1280-trained weights (validation) | Figure 7a, Table S12 |
+| `analysis/posthoc/neardup_hash.py`, `neardup.py` | Near-duplicate test scenes (pHash/dHash) and the test results without them | Section 4.7, Tables S13, S13b and S21 |
+| `data/neardup_test_vs_trainval.csv` | Output of `neardup_hash.py` for TT100K45 (nearest train/val image and Hamming distances) | Section 4.7 |
+| `supplementary/Supplementary_Tables.xlsx` | Supplementary data Tables S1–S22 (per-seed results, per-session timing, configuration grids, energy audit, cost-model components, bootstrap); sheet README describes every table | Appendix A and Data availability statement |
+| `supplementary/Document_S1_protocol.docx` | English translation of the experimental protocol fixed before the test evaluation, with addenda and timeline | Section 3.6 and Data availability statement |
 
 ## Data
 
@@ -79,7 +79,7 @@ python analysis/posthoc/refiner_scale_scan.py --images TT100K45/images/val --gt 
 
 The five-seed accuracy and the ablations need the weights of seeds 1–4 (see Weights).
 
-For YOLO11s, run `cost_model.py` on its sessions with `--k 0.610` to predict its fused latency with the factor calibrated on YOLO11n (Table 7). With the measurements of the paper, step 5 gives for YOLO11n ΔE = 7.12 ms, ΔO = 7.78 ms, ρ(1) = 1.018, k_be = 0.91, k_15 = 0.32 and back-solved k = 0.611 (full-frame 1280) and 0.608 (c2f), and for YOLO11s back-solved k = 0.628 and 0.596 and fused-latency errors of −0.4 % and +0.7 % with k = 0.610. The paper reports ΔO = 7.79 ms, 0.595 and +0.6 %; these last-digit differences arise because the paper computes from session means rounded to 0.01 ms and, for YOLO11s, uses one common upload time for both methods.
+For YOLO11s, run `cost_model.py` on its sessions with `--k 0.610` to predict its fused latency with the factor calibrated on YOLO11n (Table 6, Figure 8). With the measurements of the paper, step 5 gives for YOLO11n ΔE = 7.12 ms, ΔO = 7.78 ms, ρ(1) = 1.018, k_be = 0.91, k_15 = 0.32 and back-solved k = 0.611 (full-frame 1280) and 0.608 (c2f), and for YOLO11s back-solved k = 0.628 and 0.596 and fused-latency errors of −0.4 % and +0.7 % with k = 0.610. The paper reports ΔO = 7.79 ms, 0.595 and +0.6 %; these last-digit differences arise because the paper computes from session means rounded to 0.01 ms and, for YOLO11s, uses one common upload time for both methods.
 
 Configurations (c2f: τ = 0.05, 1024-px windows, K ≤ 2, refinement at 640 px with the 1280-trained model; SAHI-A: 9 tiles of 1024 px, GREEDYNMM; SAHI-B: 4 tiles of 1280 px, NMS) are the defaults of the scripts.
 
