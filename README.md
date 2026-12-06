@@ -1,6 +1,6 @@
 # EdgeTS-C2F
 
-Code and data for the paper *Scale-Matched Coarse-to-Fine Traffic Sign Detection on Edge GPUs: End-to-End Latency, Energy, and Break-Even Analysis*. [Supplementary_Data_S1.zip](supplementary/Supplementary_Data_S1.zip) contains the scale-control results, TT100K competitor comparisons, Jetson measurements, and driving-video evaluation results.
+Code and data for the paper *Scale-Matched Coarse-to-Fine Traffic Sign Detection on Edge GPUs: End-to-End Latency, Energy, and Break-Even Analysis*. [Supplementary_Data_S1.zip](supplementary/Supplementary_Data_S1.zip) contains the scale-control results, TT100K competitor comparisons, Jetson measurements, and driving-video evaluation results. The [anonymized 590-frame driving-video benchmark](https://github.com/jucken58/EdgeTS-C2F/releases/download/v1.0/video_590_benchmark_anonymized.zip) is available as a Release asset with COCO-format annotations and documentation.
 
 It compares full-frame inference (640–1280 px), SAHI slicing and a scale-matched coarse-to-fine (c2f) scheme for YOLO11 on TT100K (the refinement stage reuses an existing full-frame model and needs no additional training), measures their end-to-end latency and energy on an NVIDIA Jetson Xavier NX, and fits the stage-level cost model of the paper.
 
