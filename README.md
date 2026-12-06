@@ -1,6 +1,6 @@
 # EdgeTS-C2F
 
-Code for the paper *When Does Coarse-to-Fine Inference Pay Off? An End-to-End Cost Analysis of High-Resolution Traffic Sign Detection on the Jetson Xavier NX* (submitted to the *Journal of Electronic Imaging*).
+Code and data for the paper *Scale-Matched Coarse-to-Fine Traffic Sign Detection on Edge GPUs: End-to-End Latency, Energy, and Break-Even Analysis*. [Supplementary_Data_S1.zip](supplementary/Supplementary_Data_S1.zip) contains the scale-control results, TT100K competitor comparisons, Jetson measurements, and driving-video evaluation results.
 
 It compares full-frame inference (640–1280 px), SAHI slicing and a scale-matched coarse-to-fine (c2f) scheme for YOLO11 on TT100K (the refinement stage reuses an existing full-frame model and needs no additional training), measures their end-to-end latency and energy on an NVIDIA Jetson Xavier NX, and fits the stage-level cost model of the paper.
 
@@ -35,7 +35,7 @@ TT100K (45 classes) with the split of our companion repository: download TT100K 
 
 ## Weights
 
-The release contains the seed-0 weights needed to reproduce c2f and the timing: `yolo11n_{640,896,1024,1280}_s0.pt` and `yolo11s_{640,1280}_s0.pt`, with SHA-256 sums in `SHA256SUMS.txt`. The YOLO11n weights are the same as in EdgeTS-YOLO. Weights of seeds 1–4 are available from the authors on request.
+The release contains the seed-0 weights needed to reproduce c2f and the timing: `yolo11n_{640,896,1024,1280}_s0.pt` and `yolo11s_{640,1280}_s0.pt`, with SHA-256 sums in `SHA256SUMS.txt`. The YOLO11n weights are the same as in EdgeTS-YOLO. The [v1.0 release](https://github.com/jucken58/EdgeTS-C2F/releases/tag/v1.0) also provides 16 YOLO11n checkpoints for seeds 1–4 in four ZIP archives, one per training resolution (640, 896, 1024, and 1280 px).
 
 ## Environment
 
